@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andressa Salviano | Estética Avançada em Araras - SP</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Biblioteca de Animações AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-principal: #fbf8f5;
+      --bg-secundario: #f4ede6;
+      --bg-card: #ffffff;
+      --dourado-principal: #b5895a;
+      --dourado-escuro: #8f683e;
+      --dourado-suave: #efe3d5;
+      --borda: rgba(181, 137, 90, 0.22);
+      --texto-escuro: #2b211b;
+      --texto-suave: #6e5d53;
+      --verde-zap: #25d366;
+      --verde-zap-hover: #1ebe5d;
+      --sombra-suave: 0 14px 36px rgba(43, 33, 27, 0.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-principal);
+      color: var(--texto-escuro);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Barra de Progresso no Topo */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--dourado-escuro), var(--dourado-principal));
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Cabeçalho Glassmorphism Claro */
+    header {
+      background: rgba(251, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--borda);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      color: var(--texto-escuro);
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 6px 2px 2px;
+      border-radius: 50px;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #d8b48a, var(--dourado-principal), var(--dourado-escuro));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(181, 137, 90, 0.28);
+    }
+
+    .brand-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--dourado-suave);
+      border: 2px solid var(--bg-principal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--dourado-escuro);
+      overflow: hidden;
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-info h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--texto-escuro);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-info span {
+      font-size: 0.74rem;
+      color: var(--dourado-escuro);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--verde-zap);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .header-cta {
+      background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(143, 104, 62, 0.24);
+      transition: all 0.25s ease;
+    }
+
+    .header-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* Modal Mini-Perfil */
+    .profile-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 33, 27, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .profile-modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      border-radius: 28px;
+      padding: 30px 22px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(43, 33, 27, 0.28);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.28s ease;
+    }
+
+    .profile-modal-overlay.open .profile-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-principal);
+      border: 1px solid var(--borda);
+      color: var(--texto-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--dourado-suave);
+      color: var(--texto-escuro);
+    }
+
+    .modal-avatar-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #d8b48a, var(--dourado-principal), var(--dourado-escuro));
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 24px rgba(181, 137, 90, 0.28);
+    }
+
+    .modal-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--dourado-suave);
+      border: 3px solid #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--dourado-escuro);
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--texto-escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .profile-handle {
+      color: var(--dourado-escuro);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .profile-bio {
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .profile-tag {
+      background: var(--bg-principal);
+      border: 1px solid var(--borda);
+      color: var(--texto-escuro);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 50px;
+    }
+
+    .profile-address {
+      background: var(--bg-secundario);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--texto-escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-insta-profile {
+      background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-zap-profile {
+      background: var(--verde-zap);
+      color: #032210;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-maps-profile {
+      background: var(--bg-principal);
+      color: var(--texto-suave);
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      border: 1px solid var(--borda);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 60px 20px 54px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, #f1e3d3 0%, var(--bg-principal) 72%);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .hero-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      color: var(--dourado-escuro);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(181, 137, 90, 0.1);
+    }
+
+    .hero-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.65rem;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--texto-escuro);
+      margin-bottom: 16px;
+    }
+
+    .hero-section h2 span {
+      color: var(--dourado-escuro);
+      font-style: italic;
+    }
+
+    .hero-section p {
+      color: var(--texto-suave);
+      font-size: 1rem;
+      max-width: 590px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(143, 104, 62, 0.28);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-primary-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary-cream {
+      background: var(--bg-card);
+      color: var(--texto-escuro);
+      border: 1px solid var(--borda);
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary-cream:hover {
+      border-color: var(--dourado-principal);
+      background: var(--bg-secundario);
+    }
+
+    /* Diferenciais */
+    .highlights {
+      max-width: 1020px;
+      margin: -24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .highlight-box {
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .highlight-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg-secundario);
+      color: var(--dourado-escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--texto-escuro);
+    }
+
+    .highlight-box span {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    /* Seção de Protocolos */
+    .services-section {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 20px 55px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-header .eyebrow {
+      color: var(--dourado-escuro);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--texto-escuro);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--texto-suave);
+      font-size: 0.92rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      color: var(--texto-suave);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--dourado-principal);
+      border-color: var(--dourado-principal);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(181, 137, 90, 0.28);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sombra-suave);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--dourado-principal);
+    }
+
+    .service-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--bg-secundario), var(--dourado-suave));
+      color: var(--dourado-escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-badge {
+      background: var(--bg-principal);
+      border: 1px solid var(--borda);
+      color: var(--dourado-escuro);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .service-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--texto-escuro);
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .btn-card-zap {
+      width: 100%;
+      background: var(--bg-secundario);
+      border: 1px solid var(--borda);
+      color: var(--texto-escuro);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-card-zap:hover {
+      background: var(--verde-zap);
+      border-color: var(--verde-zap);
+      color: #032210;
+    }
+
+    /* Simulador de Avaliação */
+    .booking-section {
+      max-width: 820px;
+      margin: 10px auto 60px;
+      padding: 0 20px;
+    }
+
+    .booking-box {
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .booking-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .booking-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .booking-header p {
+      color: var(--texto-suave);
+      font-size: 0.9rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--dourado-escuro);
+      margin-bottom: 10px;
+    }
+
+    .goal-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .g-pill {
+      background: var(--bg-principal);
+      border: 1px solid var(--borda);
+      color: var(--texto-suave);
+      padding: 12px 8px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .g-pill.active,
+    .g-pill:hover {
+      border-color: var(--dourado-principal);
+      background: var(--dourado-suave);
+      color: var(--texto-escuro);
+    }
+
+    .booking-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .booking-inputs select,
+    .booking-inputs input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--borda);
+      background: var(--bg-principal);
+      color: var(--texto-escuro);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .booking-inputs select:focus,
+    .booking-inputs input:focus {
+      border-color: var(--dourado-principal);
+    }
+
+    .btn-submit-booking {
+      width: 100%;
+      background: var(--verde-zap);
+      color: #032210;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.26);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-submit-booking:hover {
+      background: var(--verde-zap-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Localização */
+    .location-card {
+      max-width: 820px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .location-inner {
+      background: var(--bg-card);
+      border: 1px solid var(--borda);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .location-inner h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .location-inner p {
+      color: var(--texto-suave);
+      font-size: 0.88rem;
+    }
+
+    .btn-maps {
+      background: var(--dourado-principal);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    /* Rodapé */
+    footer {
+      background: var(--bg-secundario);
+      border-top: 1px solid var(--borda);
+      padding: 32px 20px 95px;
+      text-align: center;
+      color: var(--texto-suave);
+      font-size: 0.84rem;
+    }
+
+    footer strong {
+      color: var(--texto-escuro);
+    }
+
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: var(--dourado-escuro);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Botão Flutuante WhatsApp */
+    @keyframes pulseZap {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    .floating-zap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--verde-zap);
+      color: #032210;
+      padding: 13px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      animation: pulseZap 2.8s infinite;
+    }
+
+    @media (max-width: 640px) {
+      .hero-section h2 { font-size: 2.1rem; }
+      .goal-pills { grid-template-columns: repeat(2, 1fr); }
+      .booking-inputs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cabeçalho (Clique na logo abre o Mini-Perfil) -->
+  <header>
+    <button type="button" class="brand-btn" onclick="abrirPerfil()" aria-label="Ver perfil de Andressa Salviano">
+      <div class="avatar-ring">
+        <div class="brand-avatar">
+          <img src="logo.jpg" alt="Andressa Salviano Estética Avançada" onerror="this.style.display='none'; this.parentElement.innerHTML='AS';">
+        </div>
+      </div>
+      <div class="brand-info">
+        <h1>
+          Andressa Salviano
+          <i data-lucide="badge-check" style="width:16px;height:16px;color:var(--dourado-principal);"></i>
+        </h1>
+        <span><i class="status-dot"></i> Toque para ver o perfil • Araras - SP</span>
+      </div>
+    </button>
+
+    <a href="#avaliacao" class="header-cta">
+      <i data-lucide="calendar" style="width:15px;height:15px;"></i> Agendar
+    </a>
+  </header>
+
+  <!-- Modal Mini-Perfil Interativo -->
+  <div class="profile-modal-overlay" id="modalPerfil" onclick="fecharPerfilFora(event)">
+    <div class="profile-card">
+      <button type="button" class="modal-close" onclick="fecharPerfil()" aria-label="Fechar perfil">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+
+      <div class="modal-avatar-ring">
+        <div class="modal-avatar">
+          <img src="logo.jpg" alt="Andressa Salviano Estética Avançada" onerror="this.style.display='none'; this.parentElement.innerHTML='AS';">
+        </div>
+      </div>
+
+      <h3>
+        Andressa Salviano
+        <i data-lucide="badge-check" style="width:18px;height:18px;color:var(--dourado-principal);"></i>
+      </h3>
+      <span class="profile-handle">@andressa.studioo_</span>
+
+      <p class="profile-bio">
+        ✨ <strong>Estética Avançada & Cuidados Personalizados</strong><br>
+        Protocolos faciais e corporais com foco em resultados naturais, saúde da pele e bem-estar em Araras - SP.
+      </p>
+
+      <div class="profile-tags">
+        <span class="profile-tag">✨ Estética Facial</span>
+        <span class="profile-tag">🌿 Estética Corporal</span>
+        <span class="profile-tag">💎 Rejuvenescimento</span>
+        <span class="profile-tag">🤍 Avaliação Individual</span>
+      </div>
+
+      <div class="profile-address">
+        <i data-lucide="map-pin" style="width:16px;height:16px;color:var(--dourado-escuro);flex-shrink:0;"></i>
+        <span>R. Dr. Armando Sales de Oliveira — Centro, Araras - SP</span>
+      </div>
+
+      <div class="profile-actions">
+        <a href="https://instagram.com/andressa.studioo_" target="_blank" class="btn-insta-profile">
+          <i data-lucide="instagram" style="width:18px;height:18px;"></i> Seguir no Instagram
+        </a>
+        <a href="#" onclick="abrirWhatsAppDireto(event)" class="btn-zap-profile">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> Agendar pelo WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Armando+Sales+de+Oliveira+-+Centro,+Araras+-+SP" target="_blank" class="btn-maps-profile">
+          <i data-lucide="navigation" style="width:15px;height:15px;"></i> Ver Localização no Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Principal -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="location-pill" data-aos="fade-down">
+        <i data-lucide="sparkles" style="width:14px;height:14px;"></i> Estética Avançada • Centro, Araras - SP
+      </div>
+      <h2 data-aos="fade-up" data-aos-delay="100">
+        Realce sua <span>beleza natural</span> com protocolos personalizados
+      </h2>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Tratamentos faciais e corporais modernos para renovar a saúde da sua pele, devolver a autoestima e cuidar de você em cada detalhe.
+      </p>
+      <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+        <a href="#avaliacao" class="btn-primary-gold">
+          <i data-lucide="calendar-heart" style="width:18px;height:18px;"></i> Agendar Avaliação
+        </a>
+        <a href="#protocolos" class="btn-secondary-cream">
+          Conhecer Protocolos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section class="highlights">
+    <div class="highlight-box" data-aos="fade-up" data-aos-delay="100">
+      <div class="highlight-icon"><i data-lucide="user-check"></i></div>
+      <div>
+        <strong>Avaliação Individual</strong>
+        <span>Protocolo montado para o seu objetivo</span>
+      </div>
+    </div>
+    <div class="highlight-box" data-aos="fade-up" data-aos-delay="200">
+      <div class="highlight-icon"><i data-lucide="shield-check"></i></div>
+      <div>
+        <strong>Segurança & Tecnologia</strong>
+        <span>Ativos de alta performance e biossegurança</span>
+      </div>
+    </div>
+    <div class="highlight-box" data-aos="fade-up" data-aos-delay="300">
+      <div class="highlight-icon"><i data-lucide="map-pin"></i></div>
+      <div>
+        <strong>Atendimento no Centro</strong>
+        <span>R. Dr. Armando Sales de Oliveira, Araras</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Protocolos -->
+  <section id="protocolos" class="services-section">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">Cuidados & Tratamentos</span>
+      <h3>Nossos Protocolos</h3>
+      <p>Selecione uma área de interesse ou tire suas dúvidas diretamente pelo WhatsApp</p>
+    </div>
+
+    <div class="filter-tabs" data-aos="fade-up">
+      <button class="tab-btn active" onclick="filtrarProtocolos('todos', this)">Todos</button>
+      <button class="tab-btn" onclick="filtrarProtocolos('facial', this)">Estética Facial</button>
+      <button class="tab-btn" onclick="filtrarProtocolos('corporal', this)">Estética Corporal</button>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1. LIMPEZA DE PELE PROFUNDA -->
+      <article class="service-card" data-cat="facial" data-aos="fade-up" data-aos-delay="50">
+        <div class="card-top">
+          <div class="card-icon"><i data-lucide="sparkles"></i></div>
+          <span class="card-badge">Facial</span>
+        </div>
+        <h4>Limpeza de Pele Profunda</h4>
+        <p>Remoção de impurezas, cravos e células mortas com revitalização e hidratação intensa para devolver o viço e a luminosidade do rosto.</p>
+        <button class="btn-card-zap" onclick="consultarProtocolo('Limpeza de Pele Profunda')">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Saber mais no WhatsApp
+        </button>
+      </article>
+
+      <!-- 2. REJUVENESCIMENTO & REVITALIZAÇÃO -->
+      <article class="service-card" data-cat="facial" data-aos="fade-up" data-aos-delay="150">
+        <div class="card-top">
+          <div class="card-icon"><i data-lucide="gem"></i></div>
+          <span class="card-badge">Facial</span>
+        </div>
+        <h4>Rejuvenescimento Facial</h4>
+        <p>Protocolos avançados para estímulo de colágeno, suavização de linhas finas e melhora da firmeza e textura da pele.</p>
+        <button class="btn-card-zap" onclick="consultarProtocolo('Rejuvenescimento Facial')">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Saber mais no WhatsApp
+        </button>
+      </article>
+
+      <!-- 3. DRENAGEM & MODELADORA -->
+      <article class="service-card" data-cat="corporal" data-aos="fade-up" data-aos-delay="250">
+        <div class="card-top">
+          <div class="card-icon"><i data-lucide="feather"></i></div>
+          <span class="card-badge">Corporal</span>
+        </div>
+        <h4>Drenagem & Massagem Modeladora</h4>
+        <p>Redução de retenção de líquidos, melhora da circulação e definição do contorno corporal com sensação imediata de leveza.</p>
+        <button class="btn-card-zap" onclick="consultarProtocolo('Drenagem e Massagem Modeladora')">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Saber mais no WhatsApp
+        </button>
+      </article>
+
+      <!-- 4. PROTOCOLOS CORPORAIS AVANÇADOS -->
+      <article class="service-card" data-cat="corporal" data-aos="fade-up" data-aos-delay="350">
+        <div class="card-top">
+          <div class="card-icon"><i data-lucide="heart-handshake"></i></div>
+          <span class="card-badge">Corporal</span>
+        </div>
+        <h4>Tratamentos para Celulite & Flacidez</h4>
+        <p>Associação personalizada de técnicas e ativos específicos para uniformizar a pele e potencializar os resultados corporais.</p>
+        <button class="btn-card-zap" onclick="consultarProtocolo('Tratamentos Corporais (Celulite e Flacidez)')">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Saber mais no WhatsApp
+        </button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Simulador de Avaliação -->
+  <section id="avaliacao" class="booking-section" data-aos="fade-up">
+    <div class="booking-box">
+      <div class="booking-header">
+        <h3>Agende sua Avaliação</h3>
+        <p>Selecione o foco do seu atendimento para enviar sua mensagem pronta no WhatsApp</p>
+      </div>
+
+      <form onsubmit="enviarAgendamento(event)">
+        <span class="form-label">1. Qual é o seu principal objetivo?</span>
+        <div class="goal-pills">
+          <button type="button" class="g-pill active" data-value="Estética Facial" onclick="selecionarObjetivo(this)">
+            <i data-lucide="smile" style="width:19px;height:19px;"></i>
+            <span>Facial</span>
+          </button>
+          <button type="button" class="g-pill" data-value="Estética Corporal" onclick="selecionarObjetivo(this)">
+            <i data-lucide="feather" style="width:19px;height:19px;"></i>
+            <span>Corporal</span>
+          </button>
+          <button type="button" class="g-pill" data-value="Rejuvenescimento" onclick="selecionarObjetivo(this)">
+            <i data-lucide="sparkles" style="width:19px;height:19px;"></i>
+            <span>Rejuvenescimento</span>
+          </button>
+          <button type="button" class="g-pill" data-value="Avaliação Personalizada" onclick="selecionarObjetivo(this)">
+            <i data-lucide="clipboard-list" style="width:19px;height:19px;"></i>
+            <span>Avaliação</span>
+          </button>
+        </div>
+
+        <span class="form-label">2. Escolha o procedimento e o melhor turno</span>
+        <div class="booking-inputs">
+          <select id="protocoloEscolhido" required>
+            <option value="Avaliação Estética Personalizada">Avaliação Estética Personalizada</option>
+            <option value="Limpeza de Pele Profunda">Limpeza de Pele Profunda</option>
+            <option value="Rejuvenescimento Facial">Rejuvenescimento Facial</option>
+            <option value="Drenagem / Massagem Modeladora">Drenagem / Massagem Modeladora</option>
+            <option value="Protocolo Corporal">Protocolo Corporal</option>
+          </select>
+
+          <input type="text" id="turnoPreferencia" placeholder="Seu nome e melhor horário (Ex: Ana - tarde)..." required />
+        </div>
+
+        <button type="submit" class="btn-submit-booking">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> Solicitar Horário no WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Localização -->
+  <section class="location-card" data-aos="fade-up">
+    <div class="location-inner">
+      <div>
+        <h4><i data-lucide="map-pin" style="color:var(--dourado-principal);width:20px;height:20px;"></i> Localização em Araras - SP</h4>
+        <p>R. Dr. Armando Sales de Oliveira — Centro, Araras - SP</p>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Armando+Sales+de+Oliveira+-+Centro,+Araras+-+SP" target="_blank" class="btn-maps">
+        <i data-lucide="navigation" style="width:15px;height:15px;"></i> Abrir no Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p><strong>Andressa Salviano — Estética Avançada</strong></p>
+    <p>R. Dr. Armando Sales de Oliveira • Centro, Araras - SP</p>
+    <a href="https://instagram.com/andressa.studioo_" target="_blank">
+      <i data-lucide="instagram" style="width:16px;height:16px;"></i> @andressa.studioo_
+    </a>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="#" onclick="abrirWhatsAppDireto(event)" class="floating-zap">
+    <i data-lucide="message-circle" style="width:19px;height:19px;"></i> Agendar Avaliação
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Cole aqui o número do WhatsApp da bio do @andressa.studioo_ (com 5519 na frente)
+    const ZAP_CLINICA = "5519999999999";
+    let objetivoSelecionado = "Estética Facial";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      AOS.init({
+        duration: 650,
+        once: true,
+        offset: 50
+      });
+    });
+
+    function abrirPerfil() {
+      document.getElementById("modalPerfil").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharPerfil() {
+      document.getElementById("modalPerfil").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function fecharPerfilFora(e) {
+      if (e.target.id === "modalPerfil") fecharPerfil();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharPerfil();
+    });
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById("scrollProgress").style.width = progress + "%";
+    });
+
+    function filtrarProtocolos(categoria, botao) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      botao.classList.add('active');
+
+      document.querySelectorAll('.service-card').forEach(card => {
+        if (categoria === 'todos' || card.getAttribute('data-cat') === categoria) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function selecionarObjetivo(botao) {
+      document.querySelectorAll('.g-pill').forEach(p => p.classList.remove('active'));
+      botao.classList.add('active');
+      objetivoSelecionado = botao.getAttribute('data-value');
+    }
+
+    function abrirWhatsAppDireto(e) {
+      e.preventDefault();
+      const msg = "Olá Andressa, tudo bem? Vim pelo seu site e gostaria de agendar uma avaliação!";
+      window.open(`https://wa.me/${ZAP_CLINICA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function consultarProtocolo(nomeProtocolo) {
+      const msg = `Olá Andressa, tudo bem? Vim pelo site e gostaria de saber mais informações sobre *${nomeProtocolo}*!`;
+      window.open(`https://wa.me/${ZAP_CLINICA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function enviarAgendamento(e) {
+      e.preventDefault();
+      const protocolo = document.getElementById('protocoloEscolhido').value;
+      const detalhes = document.getElementById('turnoPreferencia').value;
+
+      const msg = `Olá Andressa, tudo bem? Vim pelo seu site e gostaria de solicitar um horário de avaliação:\n\n• *Área:* ${objetivoSelecionado}\n• *Protocolo:* ${protocolo}\n• *Nome / Preferência:* ${detalhes}`;
+      window.open(`https://wa.me/${ZAP_CLINICA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
