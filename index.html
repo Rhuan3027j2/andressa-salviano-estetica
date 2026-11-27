@@ -285,9 +285,9 @@
       gap: 6px;
     }
 
-    .profile-handle {
+    .profile-subtitle {
       color: var(--dourado-escuro);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       margin-bottom: 10px;
       display: block;
@@ -296,7 +296,7 @@
     .profile-bio {
       font-size: 0.84rem;
       color: var(--texto-suave);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       line-height: 1.5;
     }
 
@@ -305,7 +305,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .profile-tag {
@@ -318,38 +318,29 @@
       border-radius: 50px;
     }
 
-    .profile-address {
+    .profile-info-list {
       background: var(--bg-secundario);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.79rem;
       color: var(--texto-escuro);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .profile-info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .profile-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .btn-insta-profile {
-      background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
-      color: #fff;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: 0.2s;
     }
 
     .btn-zap-profile {
@@ -367,15 +358,18 @@
       transition: 0.2s;
     }
 
+    .btn-zap-profile:hover {
+      background: var(--verde-zap-hover);
+    }
+
     .btn-maps-profile {
-      background: var(--bg-principal);
-      color: var(--texto-suave);
+      background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
+      color: #fff;
       text-decoration: none;
-      padding: 10px;
+      padding: 11px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.82rem;
-      border: 1px solid var(--borda);
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -870,11 +864,15 @@
       color: var(--texto-escuro);
     }
 
+    footer p {
+      margin-bottom: 4px;
+    }
+
     footer a {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
       color: var(--dourado-escuro);
       text-decoration: none;
       font-weight: 600;
@@ -930,7 +928,7 @@
           Andressa Salviano
           <i data-lucide="badge-check" style="width:16px;height:16px;color:var(--dourado-principal);"></i>
         </h1>
-        <span><i class="status-dot"></i> Toque para ver o perfil • Araras - SP</span>
+        <span><i class="status-dot"></i> Toque para ver detalhes • Araras - SP</span>
       </div>
     </button>
 
@@ -956,34 +954,40 @@
         Andressa Salviano
         <i data-lucide="badge-check" style="width:18px;height:18px;color:var(--dourado-principal);"></i>
       </h3>
-      <span class="profile-handle">@andressa.studioo_</span>
+      <span class="profile-subtitle">Estética Avançada • Araras - SP</span>
 
       <p class="profile-bio">
-        ✨ <strong>Estética Avançada & Cuidados Personalizados</strong><br>
-        Protocolos faciais e corporais com foco em resultados naturais, saúde da pele e bem-estar em Araras - SP.
+        Protocolos faciais e corporais personalizados com foco em resultados naturais, saúde da pele e bem-estar.
       </p>
 
       <div class="profile-tags">
-        <span class="profile-tag">✨ Estética Facial</span>
-        <span class="profile-tag">🌿 Estética Corporal</span>
-        <span class="profile-tag">💎 Rejuvenescimento</span>
-        <span class="profile-tag">🤍 Avaliação Individual</span>
+        <span class="profile-tag">Estética Facial</span>
+        <span class="profile-tag">Estética Corporal</span>
+        <span class="profile-tag">Rejuvenescimento</span>
+        <span class="profile-tag">Avaliação Individual</span>
       </div>
 
-      <div class="profile-address">
-        <i data-lucide="map-pin" style="width:16px;height:16px;color:var(--dourado-escuro);flex-shrink:0;"></i>
-        <span>R. Dr. Armando Sales de Oliveira — Centro, Araras - SP</span>
+      <div class="profile-info-list">
+        <div class="profile-info-item">
+          <i data-lucide="map-pin" style="width:16px;height:16px;color:var(--dourado-escuro);flex-shrink:0;"></i>
+          <span>R. Dr. Armando Sales de Oliveira, 556 — Centro</span>
+        </div>
+        <div class="profile-info-item">
+          <i data-lucide="clock" style="width:16px;height:16px;color:var(--dourado-escuro);flex-shrink:0;"></i>
+          <span>Seg a Sex: 8h às 20h • Sáb: 8h às 12h</span>
+        </div>
+        <div class="profile-info-item">
+          <i data-lucide="phone" style="width:16px;height:16px;color:var(--dourado-escuro);flex-shrink:0;"></i>
+          <span>(19) 99860-5060</span>
+        </div>
       </div>
 
       <div class="profile-actions">
-        <a href="https://instagram.com/andressa.studioo_" target="_blank" class="btn-insta-profile">
-          <i data-lucide="instagram" style="width:18px;height:18px;"></i> Seguir no Instagram
-        </a>
         <a href="#" onclick="abrirWhatsAppDireto(event)" class="btn-zap-profile">
           <i data-lucide="message-circle" style="width:18px;height:18px;"></i> Agendar pelo WhatsApp
         </a>
-        <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Armando+Sales+de+Oliveira+-+Centro,+Araras+-+SP" target="_blank" class="btn-maps-profile">
-          <i data-lucide="navigation" style="width:15px;height:15px;"></i> Ver Localização no Google Maps
+        <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Armando+Sales+de+Oliveira,+556+-+Centro,+Araras+-+SP" target="_blank" class="btn-maps-profile">
+          <i data-lucide="navigation" style="width:15px;height:15px;"></i> Abrir Rota no Google Maps
         </a>
       </div>
     </div>
@@ -1031,8 +1035,8 @@
     <div class="highlight-box" data-aos="fade-up" data-aos-delay="300">
       <div class="highlight-icon"><i data-lucide="map-pin"></i></div>
       <div>
-        <strong>Atendimento no Centro</strong>
-        <span>R. Dr. Armando Sales de Oliveira, Araras</span>
+        <strong>Localização Central</strong>
+        <span>R. Dr. Armando Sales de Oliveira, 556</span>
       </div>
     </div>
   </section>
@@ -1162,9 +1166,9 @@
     <div class="location-inner">
       <div>
         <h4><i data-lucide="map-pin" style="color:var(--dourado-principal);width:20px;height:20px;"></i> Localização em Araras - SP</h4>
-        <p>R. Dr. Armando Sales de Oliveira — Centro, Araras - SP</p>
+        <p>R. Dr. Armando Sales de Oliveira, 556 — Centro, Araras - SP</p>
       </div>
-      <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Armando+Sales+de+Oliveira+-+Centro,+Araras+-+SP" target="_blank" class="btn-maps">
+      <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Armando+Sales+de+Oliveira,+556+-+Centro,+Araras+-+SP" target="_blank" class="btn-maps">
         <i data-lucide="navigation" style="width:15px;height:15px;"></i> Abrir no Google Maps
       </a>
     </div>
@@ -1173,9 +1177,10 @@
   <!-- Rodapé -->
   <footer>
     <p><strong>Andressa Salviano — Estética Avançada</strong></p>
-    <p>R. Dr. Armando Sales de Oliveira • Centro, Araras - SP</p>
-    <a href="https://instagram.com/andressa.studioo_" target="_blank">
-      <i data-lucide="instagram" style="width:16px;height:16px;"></i> @andressa.studioo_
+    <p>R. Dr. Armando Sales de Oliveira, 556 • Centro, Araras - SP</p>
+    <p>Seg a Sex: 8h às 20h • Sáb: 8h às 12h</p>
+    <a href="#" onclick="abrirWhatsAppDireto(event)">
+      <i data-lucide="message-circle" style="width:16px;height:16px;"></i> WhatsApp: (19) 99860-5060
     </a>
   </footer>
 
@@ -1189,8 +1194,7 @@
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
   <script>
-    // Cole aqui o número do WhatsApp da bio do @andressa.studioo_ (com 5519 na frente)
-    const ZAP_CLINICA = "5519999999999";
+    const ZAP_CLINICA = "5519998605060";
     let objetivoSelecionado = "Estética Facial";
 
     document.addEventListener("DOMContentLoaded", () => {
